@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutreez - Nutrition Synced with Your Health Needs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f9f5;
+            color: #333;
+        }
+        
+        header {
+            background-color: #2e7d32;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            margin-left: 10px;
+        }
+        
+        .slogan {
+            font-style: italic;
+            font-size: 14px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            background-color: #1b5e20;
+        }
+        
+        main {
+            margin-top: 80px;
+            padding: 20px;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #e8f5e9;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .hero h2 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+        
+        .filter-section {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .filter-section h3 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .filter-btn {
+            background-color: #e8f5e9;
+            border: 1px solid #4caf50;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover {
+            background-color: #c8e6c9;
+        }
+        
+        .filter-btn.active {
+            background-color: #4caf50;
+            color: white;
+        }
+        
+        .meal-section {
+            margin-bottom: 40px;
+        }
+        
+        .meal-section h2 {
+            color: #2e7d32;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .meal-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .meal-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            width: 250px;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .meal-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .meal-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        
+        .meal-card h3 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+        
+        .meal-card p {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .meal-card button {
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .meal-card button:hover {
+            background-color: #2e7d32;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .close {
+            float: right;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .form-group button {
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+        
+        .cart-items {
+            margin: 20px 0;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-total {
+            text-align: right;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        footer {
+            background-color: #2e7d32;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+        
+        .no-meals {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with logo and navigation -->
+    <header>
+        <div class="logo">
+            <h1>NUTREEZ</h1>
+            <span class="slogan">nutrition synced with your health needs</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" id="login-link">Login</a></li>
+                <li><a href="#" id="meal-plans-link">Meal Plans</a></li>
+                <li><a href="#" id="profile-link">Profile</a></li>
+                <li><a href="#" id="cart-link">Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main content -->
+    <main>
+        <section class="hero">
+            <h2>Healthy Meals Tailored to Your Health Conditions</h2>
+            <p>Discover delicious Indian meals designed for people with diabetes, asthma, and food allergies</p>
+        </section>
+
+        <section class="filter-section">
+            <h3>Filter by Health Condition</h3>
+            <div class="filter-options">
+                <button class="filter-btn active" data-condition="all">All Meals</button>
+                <button class="filter-btn" data-condition="diabetes">Diabetes</button>
+                <button class="filter-btn" data-condition="asthma">Asthma</button>
+                <button class="filter-btn" data-condition="allergies">Food Allergies</button>
+                <button class="filter-btn" data-condition="heart">Heart Health</button>
+                <button class="filter-btn" data-condition="digestive">Digestive Issues</button>
+            </div>
+        </section>
+
+        <section class="meal-section">
+            <h2>Recommended Meals For You</h2>
+            <div class="meal-cards" id="meal-cards">
+                <!-- Meal cards will be dynamically generated -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="close-login">&times;</span>
+            <h2>Login to Nutreez</h2>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password">
+            </div>
+            <div class="form-group">
+                <button id="login-btn">Login</button>
+                <p style="text-align: center; margin-top: 10px;">Don't have an account? <a href="#" id="signup-link">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signup-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="close-signup">&times;</span>
+            <h2>Create Your Nutreez Account</h2>
+            <div class="form-group">
+                <label for="fullname">Full Name</label>
+                <input type="text" id="fullname" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input type="number" id="age" placeholder="Enter your age">
+            </div>
+            <div class="form-group">
+                <label for="gender">Gender</label>
+                <select id="gender">
+                    <option value="">Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="condition">Health Condition</label>
+                <select id="condition">
+                    <option value="">Select Condition</option>
+                    <option value="diabetes">Diabetes</option>
+                    <option value="asthma">Asthma</option>
+                    <option value="allergies">Food Allergies</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="restrictions">Dietary Restrictions</label>
+                <input type="text" id="restrictions" placeholder="e.g., gluten-free, dairy-free">
+            </div>
+            <div class="form-group">
+                <button id="signup-btn">Sign Up</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Meal Details Modal -->
+    <div id="meal-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="close-meal">&times;</span>
+            <div id="meal-details">
+                <!-- Meal details will be dynamically generated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="close-cart">&times;</span>
+            <h2>Your Cart</h2>
+            <div class="cart-items" id="cart-items">
+                <!-- Cart items will be dynamically generated -->
+            </div>
+            <div class="cart-total" id="cart-total">Total: ₹0</div>
+            <button id="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="close-payment">&times;</span>
+            <h2>Payment</h2>
+            <div class="payment-options">
+                <div class="payment-option">
+                    <input type="radio" id="card" name="payment" checked>
+                    <label for="card">Credit/Debit Card</label>
+                </div>
+                <div class="payment-option">
+                    <input type="radio" id="upi" name="payment">
+                    <label for="upi">UPI</label>
+                </div>
+                <div class="payment-option">
+                    <input type="radio" id="cod" name="payment">
+                    <label for="cod">Cash on Delivery</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <button id="pay-now">Pay Now</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 Nutreez. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Sample meal data
+        const meals = [
+            {
+                id: 1,
+                name: "Rajma Chawal",
+                description: "Kidney beans curry with steamed rice",
+                price: 180,
+                restaurant: "Healthy Bites",
+                suitableFor: ["diabetes", "heart"],
+                ingredients: "Kidney beans, rice, tomatoes, onions, spices",
+                nutrition: "High in protein and fiber, low in fat"
+            },
+            {
+                id: 2,
+                name: "Paneer Salad",
+                description: "Fresh cottage cheese with mixed vegetables",
+                price: 220,
+                restaurant: "Green Leaf",
+                suitableFor: ["diabetes", "allergies"],
+                ingredients: "Paneer, cucumber, tomatoes, bell peppers, olive oil",
+                nutrition: "High in protein, low in carbs"
+            },
+            {
+                id: 3,
+                name: "Moong Dal Khichdi",
+                description: "Light lentil and rice porridge",
+                price: 150,
+                restaurant: "Comfort Kitchen",
+                suitableFor: ["asthma", "digestive"],
+                ingredients: "Moong dal, rice, turmeric, ghee, vegetables",
+                nutrition: "Easy to digest, high in protein"
+            },
+            {
+                id: 4,
+                name: "Besan Chilla",
+                description: "Savory gram flour pancakes",
+                price: 120,
+                restaurant: "Spice Free",
+                suitableFor: ["diabetes", "allergies"],
+                ingredients: "Besan (gram flour), vegetables, spices",
+                nutrition: "Gluten-free, high in protein"
+            },
+            {
+                id: 5,
+                name: "Vegetable Pulao",
+                description: "Fragrant rice with mixed vegetables",
+                price: 160,
+                restaurant: "Tasty Greens",
+                suitableFor: ["heart", "digestive"],
+                ingredients: "Basmati rice, mixed vegetables, spices",
+                nutrition: "Balanced meal with fiber and nutrients"
+            },
+            {
+                id: 6,
+                name: "Masoor Dal Soup",
+                description: "Red lentil soup with herbs",
+                price: 130,
+                restaurant: "Souper Healthy",
+                suitableFor: ["asthma", "heart"],
+                ingredients: "Red lentils, herbs, spices, lemon",
+                nutrition: "Rich in iron and protein, anti-inflammatory"
+            }
+        ];
+
+        // Cart array to store selected items
+        let cart = [];
+        let currentFilter = "all";
+
+        // DOM elements
+        const loginLink = document.getElementById('login-link');
+        const signupLink = document.getElementById('signup-link');
+        const mealPlansLink = document.getElementById('meal-plans-link');
+        const profileLink = document.getElementById('profile-link');
+        const cartLink = document.getElementById('cart-link');
+        const loginModal = document.getElementById('login-modal');
+        const signupModal = document.getElementById('signup-modal');
+        const mealModal = document.getElementById('meal-modal');
+        const cartModal = document.getElementById('cart-modal');
+        const paymentModal = document.getElementById('payment-modal');
+        const closeLogin = document.getElementById('close-login');
+        const closeSignup = document.getElementById('close-signup');
+        const closeMeal = document.getElementById('close-meal');
+        const closeCart = document.getElementById('close-cart');
+        const closePayment = document.getElementById('close-payment');
+        const loginBtn = document.getElementById('login-btn');
+        const signupBtn = document.getElementById('signup-btn');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const payNowBtn = document.getElementById('pay-now');
+        const mealCardsContainer = document.getElementById('meal-cards');
+        const mealDetailsContainer = document.getElementById('meal-details');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartTotalElement = document.getElementById('cart-total');
+        const cartCountElement = document.getElementById('cart-count');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        // Event listeners
+        loginLink.addEventListener('click', () => loginModal.style.display = 'flex');
+        signupLink.addEventListener('click', () => {
+            loginModal.style.display = 'none';
+            signupModal.style.display = 'flex';
+        });
+        mealPlansLink.addEventListener('click', () => alert('Meal plans feature coming soon!'));
+        profileLink.addEventListener('click', () => alert('Profile page coming soon!'));
+        cartLink.addEventListener('click', () => {
+            updateCartDisplay();
+            cartModal.style.display = 'flex';
+        });
+
+        closeLogin.addEventListener('click', () => loginModal.style.display = 'none');
+        closeSignup.addEventListener('click', () => signupModal.style.display = 'none');
+        closeMeal.addEventListener('click', () => mealModal.style.display = 'none');
+        closeCart.addEventListener('click', () => cartModal.style.display = 'none');
+        closePayment.addEventListener('click', () => paymentModal.style.display = 'none');
+
+        loginBtn.addEventListener('click', () => {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (email && password) {
+                alert('Login successful!');
+                loginModal.style.display = 'none';
+            } else {
+                alert('Please fill in all fields');
+            }
+        });
+
+        signupBtn.addEventListener('click', () => {
+            const fullname = document.getElementById('fullname').value;
+            const age = document.getElementById('age').value;
+            const gender = document.getElementById('gender').value;
+            const condition = document.getElementById('condition').value;
+            const restrictions = document.getElementById('restrictions').value;
+            
+            if (fullname && age && gender && condition) {
+                alert('Account created successfully!');
+                signupModal.style.display = 'none';
+            } else {
+                alert('Please fill in all required fields');
+            }
+        });
+
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length > 0) {
+                cartModal.style.display = 'none';
+                paymentModal.style.display = 'flex';
+            } else {
+                alert('Your cart is empty!');
+            }
+        });
+
+        payNowBtn.addEventListener('click', () => {
+            alert('Payment successful! Your order has been placed.');
+            paymentModal.style.display = 'none';
+            cart = [];
+            updateCartCount();
+        });
+
+        // Filter buttons event listeners
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                // Update current filter and display meals
+                currentFilter = button.getAttribute('data-condition');
+                displayMeals();
+            });
+        });
+
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) loginModal.style.display = 'none';
+            if (e.target === signupModal) signupModal.style.display = 'none';
+            if (e.target === mealModal) mealModal.style.display = 'none';
+            if (e.target === cartModal) cartModal.style.display = 'none';
+            if (e.target === paymentModal) paymentModal.style.display = 'none';
+        });
+
+        // Function to display meals based on current filter
+        function displayMeals() {
+            mealCardsContainer.innerHTML = '';
+            
+            // Filter meals based on current selection
+            const filteredMeals = currentFilter === 'all' 
+                ? meals 
+                : meals.filter(meal => meal.suitableFor.includes(currentFilter));
+            
+            if (filteredMeals.length === 0) {
+                mealCardsContainer.innerHTML = '<div class="no-meals">No meals found for this condition. Please try another filter.</div>';
+                return;
+            }
+            
+            filteredMeals.forEach(meal => {
+                const mealCard = document.createElement('div');
+                mealCard.className = 'meal-card';
+                mealCard.innerHTML = `
+                    <img src="https://via.placeholder.com/250x150/4caf50/ffffff?text=${meal.name}" alt="${meal.name}">
+                    <h3>${meal.name}</h3>
+                    <p>${meal.description}</p>
+                    <p><strong>₹${meal.price}</strong></p>
+                    <p>Restaurant: ${meal.restaurant}</p>
+                    <button class="view-details" data-id="${meal.id}">View Details</button>
+                `;
+                mealCardsContainer.appendChild(mealCard);
+            });
+
+            // Add event listeners to view details buttons
+            document.querySelectorAll('.view-details').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const mealId = parseInt(e.target.getAttribute('data-id'));
+                    const meal = meals.find(m => m.id === mealId);
+                    showMealDetails(meal);
+                });
+            });
+        }
+
+        // Function to show meal details
+        function showMealDetails(meal) {
+            mealDetailsContainer.innerHTML = `
+                <h2>${meal.name}</h2>
+                <p><strong>Description:</strong> ${meal.description}</p>
+                <p><strong>Price:</strong> ₹${meal.price}</p>
+                <p><strong>Restaurant:</strong> ${meal.restaurant}</p>
+                <p><strong>Suitable For:</strong> ${meal.suitableFor.map(cond => {
+                    // Convert condition codes to readable text
+                    const conditionMap = {
+                        'diabetes': 'Diabetes',
+                        'asthma': 'Asthma',
+                        'allergies': 'Food Allergies',
+                        'heart': 'Heart Health',
+                        'digestive': 'Digestive Issues'
+                    };
+                    return conditionMap[cond] || cond;
+                }).join(', ')}</p>
+                <p><strong>Ingredients:</strong> ${meal.ingredients}</p>
+                <p><strong>Nutrition Info:</strong> ${meal.nutrition}</p>
+                <button id="add-to-cart" data-id="${meal.id}">Add to Cart</button>
+            `;
+            
+            mealModal.style.display = 'flex';
+            
+            // Add event listener to add to cart button
+            document.getElementById('add-to-cart').addEventListener('click', () => {
+                addToCart(meal);
+                mealModal.style.display = 'none';
+            });
+        }
+
+        // Function to add item to cart
+        function addToCart(meal) {
+            cart.push(meal);
+            updateCartCount();
+            alert(`${meal.name} added to cart!`);
+        }
+
+        // Function to update cart count
+        function updateCartCount() {
+            cartCountElement.textContent = cart.length;
+        }
+
+        // Function to update cart display
+        function updateCartDisplay() {
+            cartItemsContainer.innerHTML = '';
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                total += item.price;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div>
+                        <h4>${item.name}</h4>
+                        <p>₹${item.price}</p>
+                    </div>
+                    <button class="remove-item" data-index="${index}">Remove</button>
+                `;
+                cartItemsContainer.appendChild(cartItem);
+            });
+            
+            cartTotalElement.textContent = `Total: ₹${total}`;
+            
+            // Add event listeners to remove buttons
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const index = parseInt(e.target.getAttribute('data-index'));
+                    cart.splice(index, 1);
+                    updateCartDisplay();
+                    updateCartCount();
+                });
+            });
+        }
+
+        // Initialize the page
+        displayMeals();
+    </script>
+</body>
+</html>
